@@ -1,0 +1,4 @@
+Plazo planificado = SUMX(VALUES(paquetes[fase]),CALCULATE(MAX(paquetes[probable])))
+Plazo P80 = PERCENTILE.INC(simulacion[duracion],0.8)
+Plazo P50 = PERCENTILE.INC(simulacion[duracion],0.5)
+Prob. cumplir plazo = DIVIDE(COUNTROWS(FILTER(simulacion,simulacion[duracion]<=[Plazo planificado])),COUNTROWS(simulacion))
